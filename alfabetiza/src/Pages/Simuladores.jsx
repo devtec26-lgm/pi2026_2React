@@ -15,12 +15,12 @@ function Simuladores() {
 
             <main className="simuladores-main">
                 <section className="simuladores-cards" aria-label="Escolha um simulador">
-                    <a className="simuladores-card" href="/simuladores/simulador_banco2.html">
+                    <Link className="simuladores-card" to="/simuladores/banco">
                         Operação bancária
-                    </a>
-                    <a className="simuladores-card" href="/simuladores/compra_online.html">
+                    </Link>
+                    <Link className="simuladores-card" to="/simuladores/compra-online">
                         Compra na internet
-                    </a>
+                    </Link>
                 </section>
 
                 <section className="simuladores-instrucoes" aria-labelledby="simuladores-instrucoes-titulo">

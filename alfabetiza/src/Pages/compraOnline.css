@@ -1,0 +1,278 @@
+.compra-online-page {
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #f7f9fc;
+    color: #333;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.compra-online-page .ecommerce-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.compra-online-page .vitrine,
+.compra-online-page .carrinho-checkout {
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.compra-online-page h1,
+.compra-online-page h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.compra-online-page h3 {
+    margin-bottom: 10px;
+}
+
+.compra-online-page .compra-voltar {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border: 1px solid #557565;
+    border-radius: 6px;
+    background: #7c9c8d;
+    color: #111;
+    text-decoration: none;
+}
+
+.compra-online-page .compra-voltar:hover {
+    background: #38a169;
+}
+
+.compra-online-page .produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.compra-online-page .produto-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+}
+
+.compra-online-page .produto-img {
+    margin-bottom: 10px;
+    font-size: 3rem;
+}
+
+.compra-online-page .produto-nome {
+    color: #4a5568;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.compra-online-page .produto-preco {
+    margin: 8px 0;
+    color: #2b6cb0;
+    font-weight: bold;
+}
+
+.compra-online-page .btn {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #3182ce;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.compra-online-page .btn:hover {
+    background-color: #2b6cb0;
+}
+
+.compra-online-page .btn-sucesso,
+.compra-online-page .btn-confirmar-pix {
+    background-color: #38a169;
+}
+
+.compra-online-page .btn-sucesso:hover,
+.compra-online-page .btn-confirmar-pix:hover {
+    background-color: #2f855a;
+}
+
+.compra-online-page .lista-carrinho {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.compra-online-page .carrinho-vazio {
+    margin: 0;
+    padding: 20px 0;
+    color: #718096;
+    text-align: center;
+}
+
+.compra-online-page .item-carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.compra-online-page .item-carrinho-detalhes {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.compra-online-page .btn-remover {
+    width: auto;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    background-color: #e53e3e;
+}
+
+.compra-online-page .btn-remover:hover {
+    background-color: #c53030;
+}
+
+.compra-online-page .total-box {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    padding-top: 10px;
+    border-top: 2px solid #e2e8f0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.compra-online-page .checkout-form {
+    margin-top: 15px;
+}
+
+.compra-online-page select,
+.compra-online-page input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.compra-online-page .status-compra {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.compra-online-page .status-compra.aguardando {
+    background-color: #feebc8;
+    color: #c05621;
+}
+
+.compra-online-page .status-compra.pago {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.compra-online-page .pix-pagamento,
+.compra-online-page .boleto-pagamento,
+.compra-online-page .cartao-pagamento {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.compra-online-page .qrcode-pix {
+    display: flex;
+    justify-content: center;
+    margin: 16px auto;
+}
+
+.compra-online-page .codigo-barras-boleto {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px auto;
+}
+
+.compra-online-page .pix-feedback,
+.compra-online-page .boleto-feedback,
+.compra-online-page .cartao-feedback {
+    min-height: 1.25em;
+    margin: 8px 0;
+    font-size: 0.9rem;
+}
+
+.compra-online-page .cartao-aviso {
+    font-size: 0.9rem;
+}
+
+.compra-online-page .cartao-pagamento label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.compra-online-page .cartao-campos-duplos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.compra-online-page .sr-only {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 768px) {
+    .compra-online-page .ecommerce-container {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-online-page {
+        padding: 12px;
+    }
+
+    .compra-online-page .vitrine,
+    .compra-online-page .carrinho-checkout {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .compra-online-page .item-carrinho,
+    .compra-online-page .item-carrinho-detalhes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

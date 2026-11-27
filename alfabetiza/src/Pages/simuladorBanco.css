@@ -1,0 +1,542 @@
+.devbank-page {
+    --primary: #820ad1;
+    --secondary: #11c76f;
+    --dark: #21132b;
+    --white: #fff;
+    --gray: #f0f1f5;
+    --danger: #ff4d4d;
+    --blue: #007aff;
+    --warning: #f39c12;
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(145deg, #f8f3fc, #e9e5ef);
+    color: var(--dark);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 16px;
+}
+
+.devbank-page *,
+.devbank-page *::before,
+.devbank-page *::after {
+    box-sizing: border-box;
+}
+
+.devbank-page button,
+.devbank-page a {
+    font: inherit;
+}
+
+.devbank-page :focus-visible {
+    outline: 3px solid #f2b544;
+    outline-offset: 3px;
+}
+
+.devbank-page .container {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+    border: 1px solid rgba(47, 21, 60, 0.08);
+    border-radius: 28px;
+    background: var(--white);
+    box-shadow: 0 24px 60px rgba(48, 24, 61, 0.16);
+}
+
+.devbank-page .header {
+    padding: 1.5rem 1.5rem 3.5rem;
+    background: linear-gradient(135deg, #820ad1, #5f079a);
+    color: var(--white);
+}
+
+.devbank-page .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.devbank-page .topbar h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    white-space: nowrap;
+}
+
+.devbank-page .topbar h1 span {
+    font-weight: 400;
+}
+
+.devbank-page #sair,
+.devbank-page .reset-button {
+    min-height: 44px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.devbank-page #sair:hover,
+.devbank-page .reset-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.devbank-page .balance-card {
+    position: relative;
+    margin: -2rem 1.25rem 0;
+    padding: 1.5rem;
+    border: 1px solid #eee8f2;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(48, 24, 61, 0.08);
+}
+
+.devbank-page .balance-label {
+    color: #625a68;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.devbank-page .balance-amount {
+    margin: 0.5rem 0;
+    color: var(--dark);
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.devbank-page .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem;
+}
+
+.devbank-page .btn-action {
+    display: flex;
+    min-height: 6rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem 0.35rem;
+    border: 1px solid #e8e2ed;
+    border-radius: 18px;
+    background: #faf8fc;
+    color: #35243e;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.devbank-page .btn-action:hover {
+    transform: translateY(-2px);
+    border-color: #d8b8ec;
+    background: #f3e8fa;
+}
+
+.devbank-page .btn-action span {
+    font-size: 1.8rem;
+}
+
+.devbank-page .history {
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid #eee8f2;
+    background: #fff;
+}
+
+.devbank-page .section-title {
+    margin: 0 0 1rem;
+    color: var(--dark);
+    font-size: 1.35rem;
+}
+
+.devbank-page .filters {
+    display: flex;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+
+.devbank-page .filter-btn {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    border: 1px solid #d9d3dd;
+    border-radius: 999px;
+    background: var(--white);
+    color: #453b4b;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.devbank-page .filter-btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--white);
+}
+
+.devbank-page .transaction {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border: 0;
+    border-bottom: 1px solid #eeeaf0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.devbank-page .transaction.cancellable {
+    cursor: pointer;
+}
+
+.devbank-page .transaction.cancellable:hover {
+    background: #faf8fc;
+}
+
+.devbank-page .transaction-details {
+    min-width: 0;
+}
+
+.devbank-page .transaction-title {
+    color: #35243e;
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.devbank-page .transaction-date {
+    margin: 0.25rem 0;
+    color: #625a68;
+    font-size: 0.9rem;
+}
+
+.devbank-page .transaction-hint {
+    margin-top: 0.25rem;
+    color: #a51f1f;
+    font-size: 0.85rem;
+}
+
+.devbank-page .transaction-amount {
+    flex-shrink: 0;
+    font-size: 1rem;
+    text-align: right;
+}
+
+.devbank-page .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.devbank-page .badge-agendado { background: #fff3cd; color: #684b00; }
+.devbank-page .badge-pago { background: #d4edda; color: #155724; }
+.devbank-page .val-pos { color: #087a43; font-weight: 700; }
+.devbank-page .val-neg { color: #bd2929; font-weight: 700; }
+.devbank-page .val-wait { color: #0758a8; font-weight: 700; }
+
+.devbank-page .empty-state {
+    margin: 1.5rem 0 0.5rem;
+    color: #625a68;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.devbank-page .pix-modal {
+    width: min(100% - 2rem, 480px);
+    max-height: min(90vh, 720px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 24px;
+    background: var(--white);
+    color: var(--dark);
+    box-shadow: 0 24px 70px rgba(25, 12, 32, 0.35);
+}
+
+.devbank-page .pix-modal::backdrop {
+    background: rgba(25, 12, 32, 0.68);
+    backdrop-filter: blur(3px);
+}
+
+.devbank-page .pix-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #820ad1, #5f079a);
+    color: var(--white);
+}
+
+.devbank-page .pix-modal-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.devbank-page .pix-modal-header p {
+    margin: 0.35rem 0 0;
+    color: #f0defa;
+    font-size: 0.95rem;
+}
+
+.devbank-page .pix-close {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.devbank-page .pix-modal-content {
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.devbank-page .pix-notice {
+    margin: 0 0 1.1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: #f3e8fa;
+    color: #4d1769;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.devbank-page .pix-progress {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.devbank-page .pix-progress span {
+    height: 6px;
+    flex: 1;
+    border-radius: 99px;
+    background: #e5dfea;
+}
+
+.devbank-page .pix-progress span.active {
+    background: var(--primary);
+}
+
+.devbank-page .pix-fields {
+    display: grid;
+    gap: 1rem;
+}
+
+.devbank-page .pix-field {
+    display: grid;
+    gap: 0.4rem;
+    color: #35243e;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.devbank-page .pix-field input,
+.devbank-page .pix-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #cfc6d6;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--dark);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.devbank-page .pix-field input[readonly] {
+    background: #f5f2f7;
+    color: #625a68;
+}
+
+.devbank-page .pix-field small {
+    color: #625a68;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.devbank-page .pix-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.devbank-page .pix-button {
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.devbank-page .pix-button-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.devbank-page .pix-button:hover {
+    filter: brightness(0.94);
+}
+
+.devbank-page .pix-summary {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.devbank-page .pix-summary div {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #eee8f2;
+}
+
+.devbank-page .pix-summary dt {
+    margin-bottom: 0.2rem;
+    color: #625a68;
+    font-size: 0.9rem;
+}
+
+.devbank-page .pix-summary dd {
+    margin: 0;
+    color: #35243e;
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.devbank-page .pix-summary .pix-summary-amount {
+    color: var(--primary);
+    font-size: 1.35rem;
+}
+
+.devbank-page .qr-video {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    max-height: 55vh;
+    border-radius: 16px;
+    background: #21132b;
+    object-fit: cover;
+}
+
+.devbank-page .qr-status {
+    min-height: 3rem;
+    margin: 0.85rem 0 0;
+    color: #453b4b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.devbank-page .loader {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25, 12, 32, 0.88);
+    color: var(--white);
+    font-size: 1.1rem;
+}
+
+.devbank-page .spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #4f3b59;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: devbank-spin 1s linear infinite;
+}
+
+@keyframes devbank-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+    .devbank-page {
+        padding: 0;
+        background: var(--white);
+    }
+
+    .devbank-page .container {
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .devbank-page .header {
+        padding: 1.25rem 1rem 3rem;
+    }
+
+    .devbank-page .topbar {
+        gap: 0.4rem;
+    }
+
+    .devbank-page .topbar h1 {
+        font-size: 1.1rem;
+    }
+
+    .devbank-page #sair,
+    .devbank-page .reset-button {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .devbank-page .balance-card {
+        margin-right: 1rem;
+        margin-left: 1rem;
+        padding: 1.25rem;
+    }
+
+    .devbank-page .actions-grid {
+        gap: 0.55rem;
+        padding: 1.25rem 1rem;
+    }
+
+    .devbank-page .btn-action {
+        min-height: 5.5rem;
+        font-size: 0.95rem;
+    }
+
+    .devbank-page .history {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .devbank-page .pix-modal {
+        width: calc(100% - 1rem);
+        max-height: calc(100% - 1rem);
+        margin: auto;
+    }
+}

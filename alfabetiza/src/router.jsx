@@ -10,6 +10,9 @@ import Lista_tutoriais from './Pages/Lista_tutoriais';
 import CursoLetramento from './Pages/CursoLetramento';
 import Tutoriais from './Pages/Tutoriais';
 import Simuladores from './Pages/Simuladores';
+import CompraOnline from './Pages/CompraOnline';
+import SimuladorBanco from './Pages/SimuladorBanco';
+
 
 function Router() {
     return (
@@ -27,6 +30,16 @@ function Router() {
                 <Route path="/Lista_curso" element={<Navigate to="/cursos" replace />} />
                 <Route path="/Lista_tutoriais" element={<Navigate to="/tutoriais" replace />} />
                 <Route path="/simuladores" element={<Simuladores />} />
+                <Route path="/simuladores/compra-online" element={<CompraOnline />} />
+                <Route path="/simuladores/banco" element={<SimuladorBanco />} />
+                <Route
+                    path="/simuladores/compra_online.html"
+                    element={<Navigate to="/simuladores/compra-online" replace />}
+                />
+                <Route
+                    path="/simuladores/simulador_banco2.html"
+                    element={<Navigate to="/simuladores/banco" replace />}
+                />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>
